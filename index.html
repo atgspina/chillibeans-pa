@@ -1,46 +1,53 @@
 <title>Chilli Beans Panamá</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
 <style>
   :root {
     --ink: #0b0f12;
-    --ink-soft: #4a5258;
-    --paper: #fffbf8;
-    --paper-dim: #f4ece7;
+    --ink-soft: #62504e;
+    --paper: #fbf5f0;
+    --paper-dim: #f0e5dc;
     --red: #cb333b;
     --red-deep: #7a1f26;
-    --red-soft: #f3d9da;
-    --line: rgba(11, 15, 18, 0.16);
-    --shadow: rgba(11, 15, 18, 0.22);
+    --red-soft: #f2d9d7;
+    --line: rgba(11, 15, 18, 0.14);
     --focus: #1c6cff;
+
+    /* fixed tones for the deliberately-dark editorial blocks (hero / ticket) —
+       constant across both viewer themes, like a printed panel */
+    --onyx: #0a0d0f;
+    --onyx-2: #15191c;
+    --onyx-paper: #f7efe9;
+    --onyx-soft: #b9a8a3;
+    --onyx-red: #ff535a;
+    --onyx-red-deep: #a12027;
+    --onyx-line: rgba(247, 239, 233, 0.14);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ink: #fdf6f2;
-      --ink-soft: #c9bdb7;
-      --paper: #0c0908;
-      --paper-dim: #171110;
-      --red: #e8555c;
-      --red-deep: #ffb3b7;
-      --red-soft: #2a1416;
-      --line: rgba(253, 246, 242, 0.16);
-      --shadow: rgba(0, 0, 0, 0.5);
+      --ink: #f7ede6;
+      --ink-soft: #c4b0aa;
+      --paper: #0d0a09;
+      --paper-dim: #181110;
+      --red: #ea555c;
+      --red-deep: #ffb9bb;
+      --red-soft: #2a1615;
+      --line: rgba(247, 237, 230, 0.14);
     }
   }
 
   :root[data-theme="dark"] {
-    --ink: #fdf6f2;
-    --ink-soft: #c9bdb7;
-    --paper: #0c0908;
-    --paper-dim: #171110;
-    --red: #e8555c;
-    --red-deep: #ffb3b7;
-    --red-soft: #2a1416;
-    --line: rgba(253, 246, 242, 0.16);
-    --shadow: rgba(0, 0, 0, 0.5);
+    --ink: #f7ede6;
+    --ink-soft: #c4b0aa;
+    --paper: #0d0a09;
+    --paper-dim: #181110;
+    --red: #ea555c;
+    --red-deep: #ffb9bb;
+    --red-soft: #2a1615;
+    --line: rgba(247, 237, 230, 0.14);
   }
 
   * { box-sizing: border-box; }
@@ -60,27 +67,41 @@
     font-family: "Anton", "Arial Narrow", Impact, sans-serif;
     font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
     text-wrap: balance;
   }
 
-  .mono {
-    font-family: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
-    font-variant-numeric: tabular-nums;
+  .serif-italic {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-optical-sizing: auto;
+    font-weight: 500;
   }
 
   .eyebrow {
-    font-family: "Space Mono", monospace;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
     font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .wrap {
-    max-width: 1080px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 24px;
+  }
+
+  /* ---------- grain overlay (shared by onyx sections) ---------- */
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    filter: url(#grain);
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
   }
 
   /* ---------- header ---------- */
@@ -103,176 +124,207 @@
     letter-spacing: 0.02em;
   }
 
-  .wordmark .dot {
-    color: var(--red);
-  }
+  .wordmark .dot { color: var(--red); }
 
   .flight-tag {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: "Space Mono", monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--ink-soft);
   }
 
-  .flight-tag .sep { color: var(--line); }
-
-  /* ---------- hero ---------- */
+  /* ---------- hero (fixed onyx block) ---------- */
 
   .hero {
     position: relative;
-    padding: 88px 0 64px;
+    background: var(--onyx);
+    color: var(--onyx-paper);
+    padding: 96px 0 72px;
+    overflow: hidden;
   }
 
   .hero .wrap {
+    position: relative;
+    z-index: 1;
     display: grid;
     justify-items: center;
     text-align: center;
-    gap: 28px;
+    gap: 30px;
   }
 
-  .stamp {
-    --tilt: -15deg;
+  .arrival-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--onyx-line);
+    border-radius: 999px;
+    padding: 6px 16px 6px 8px;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--onyx-soft);
+  }
+
+  .arrival-tag .chip {
+    background: var(--onyx-red);
+    color: var(--onyx);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .glasses-hero {
     position: relative;
-    width: min(72vw, 340px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    transform: rotate(var(--tilt));
-    display: grid;
-    place-items: center;
-    filter: url(#roughen);
+    width: min(64vw, 300px);
+    animation: dropIn 0.8s cubic-bezier(.2, .8, .3, 1.1) both;
+    animation-delay: 0.1s;
   }
 
-  .stamp .ring {
+  .glasses-hero::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 3px solid var(--red);
+    inset: -40%;
+    background: radial-gradient(circle, rgba(255, 83, 90, 0.35), transparent 65%);
+    z-index: -1;
   }
 
-  .stamp .ring.inner {
-    inset: 14px;
-    border-width: 1.5px;
+  .glasses-hero svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5));
   }
 
-  .stamp .core {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-    color: var(--red);
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-22px) rotate(-8deg) scale(0.88); }
+    to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
   }
 
-  .stamp .core .big {
-    font-family: "Anton", sans-serif;
-    font-size: clamp(1.9rem, 7vw, 2.7rem);
-    line-height: 0.92;
-  }
-
-  .stamp .core .small {
-    font-family: "Space Mono", monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.22em;
+  @media (prefers-reduced-motion: reduce) {
+    .glasses-hero { animation: none; }
   }
 
   .hero h1 {
     margin: 0;
-    font-size: clamp(2.6rem, 9vw, 5.4rem);
+    font-size: clamp(2.8rem, 9.5vw, 5.8rem);
     line-height: 0.94;
-    max-width: 14ch;
+    max-width: 16ch;
   }
 
-  .hero h1 em {
-    font-style: normal;
-    color: var(--red);
-  }
+  .hero h1 .accent { color: var(--onyx-red); }
 
   .hero .sub {
-    max-width: 46ch;
-    font-size: 1.08rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
+    max-width: 42ch;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    line-height: 1.5;
+    color: var(--onyx-paper);
+    opacity: 0.92;
   }
 
   .cta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
     justify-content: center;
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .btn {
-    font-family: "Space Mono", monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
+    position: relative;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
-    padding: 13px 22px;
-    border-radius: 999px;
-    border: 1.5px solid var(--ink);
+    padding: 15px 26px;
+    border-radius: 2px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.25s ease;
   }
 
-  .btn:focus-visible, a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--focus);
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s cubic-bezier(.7, 0, .3, 1);
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before { transform: scaleX(1); }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
   .btn.primary {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--onyx-red);
+    color: var(--onyx);
   }
 
-  .btn.primary:hover { transform: translateY(-2px); }
+  .btn.primary::before { background: var(--onyx-paper); }
+  .btn.primary:hover { color: var(--onyx); }
 
   .btn.ghost {
     background: transparent;
-    color: var(--ink);
+    color: var(--onyx-paper);
+    border: 1px solid var(--onyx-line);
   }
 
-  .btn.ghost:hover {
-    background: var(--ink);
-    color: var(--paper);
-    transform: translateY(-2px);
-  }
+  .btn.ghost::before { background: var(--onyx-paper); }
+  .btn.ghost:hover { color: var(--onyx); }
 
   /* ---------- marquee ---------- */
 
   .marquee {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--ink);
-    color: var(--paper);
+    position: relative;
+    background: var(--onyx-2);
+    color: var(--onyx-paper);
     overflow: hidden;
-    padding: 14px 0;
+    padding: 15px 0;
+    border-top: 1px solid var(--onyx-line);
   }
 
   .marquee .track {
     display: flex;
     width: max-content;
-    animation: scroll 32s linear infinite;
+    animation: scroll 42s linear infinite;
   }
 
   .marquee .seg {
     display: flex;
     align-items: center;
     white-space: nowrap;
-    padding-right: 2.5rem;
-    font-family: "Space Mono", monospace;
-    font-size: 0.82rem;
-    letter-spacing: 0.05em;
+    padding-right: 2.2rem;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .marquee .seg span.item::after {
-    content: "\2726";
-    color: var(--red);
-    margin: 0 1.5rem;
-    font-size: 0.7em;
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 1.4rem;
+    background: var(--onyx-red);
+    transform: rotate(45deg);
   }
 
   @keyframes scroll {
@@ -288,186 +340,206 @@
   /* ---------- story ---------- */
 
   .story {
-    padding: 84px 0;
+    padding: 96px 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 56px;
     align-items: start;
   }
 
   .story .kicker {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     align-content: start;
     position: sticky;
-    top: 24px;
+    top: 32px;
   }
 
   .story .kicker h2 {
     margin: 0;
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-size: clamp(2rem, 4.2vw, 2.8rem);
     line-height: 1;
   }
 
   .story p {
-    margin: 0 0 1.1em;
-    font-size: 1.02rem;
-    line-height: 1.68;
-    max-width: 60ch;
+    margin: 0 0 1.15em;
+    font-size: 1.04rem;
+    line-height: 1.7;
+    max-width: 58ch;
   }
 
   .story p:last-child { margin-bottom: 0; }
 
   .story .lede {
-    font-size: 1.18rem;
-    line-height: 1.5;
-    font-weight: 600;
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+    line-height: 1.42;
+    color: var(--ink);
   }
 
-  /* ---------- ticket ---------- */
+  /* ---------- ticket (boarding pass card) ---------- */
 
-  .ticket-section { padding: 0 0 90px; }
+  .ticket-section { padding: 0; }
 
   .ticket {
     position: relative;
-    border: 1.5px dashed var(--line);
-    border-radius: 18px;
+    background: var(--paper-dim);
+    color: var(--ink);
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    background: var(--paper-dim);
+    overflow: hidden;
   }
 
-  .ticket::before,
-  .ticket::after {
+  .ticket::before {
     content: "";
     position: absolute;
-    top: 50%;
-    width: 26px;
-    height: 26px;
-    background: var(--paper);
-    border: 1.5px dashed var(--line);
-    border-radius: 50%;
-    transform: translateY(-50%);
-  }
-
-  .ticket::before { left: calc(58.33% - 13px); }
-  .ticket::after { left: calc(58.33% - 13px); }
-
-  .ticket .stub-divider {
-    position: absolute;
-    left: 58.33%;
-    top: 22px;
-    bottom: 22px;
-    border-left: 1.5px dashed var(--line);
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--red);
   }
 
   .ticket-main {
-    padding: 40px 40px;
+    position: relative;
+    z-index: 1;
+    padding: 68px 56px;
     display: grid;
-    gap: 22px;
+    gap: 26px;
+    align-content: center;
   }
 
   .ticket-side {
-    padding: 40px 32px;
+    position: relative;
+    z-index: 1;
+    padding: 68px 48px;
     display: grid;
     gap: 18px;
     align-content: center;
     justify-items: start;
-    position: relative;
+    border-left: 1px solid var(--line);
   }
 
-  .field {
-    display: grid;
-    gap: 4px;
-  }
+  .field { display: grid; gap: 6px; }
 
   .field .label {
-    font-family: "Space Mono", monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .field .value {
     font-family: "Anton", sans-serif;
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     letter-spacing: 0.01em;
   }
 
   .field .value.tbd {
-    font-family: "Space Mono", monospace;
-    font-size: 0.95rem;
+    font-family: "Archivo", sans-serif;
+    font-weight: 500;
+    font-size: 0.98rem;
     color: var(--red);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
+    font-style: italic;
   }
 
   .ticket-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 28px 24px;
   }
 
-  .stamp-mini {
-    position: absolute;
-    top: 28px;
-    right: 22px;
-    transform: rotate(15deg);
-    border: 2px solid var(--red);
+  .hq-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--red);
     color: var(--red);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-family: "Space Mono", monospace;
+    border-radius: 2px;
+    padding: 6px 12px;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
     font-size: 0.62rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
   }
 
-  /* ---------- social ---------- */
-
-  .social {
-    padding: 0 0 96px;
+  .hq-tag::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
   }
 
+  .ticket-side p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 32ch;
+  }
+
+  /* ---------- social ---------- */
+
+  .social { padding: 96px 0; }
+
   .social h2 {
-    margin: 0 0 28px;
-    font-size: clamp(1.7rem, 3.6vw, 2.2rem);
+    margin: 0 0 32px;
+    font-size: clamp(1.8rem, 3.8vw, 2.3rem);
+    max-width: 16ch;
   }
 
   .stub-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
   }
 
   .stub {
-    border: 1.5px solid var(--line);
-    border-radius: 14px;
-    padding: 26px 22px;
+    position: relative;
+    background: var(--paper);
+    padding: 30px 26px;
     display: grid;
     gap: 10px;
     text-decoration: none;
     color: var(--ink);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: background 0.2s ease;
   }
 
-  .stub:hover {
-    border-color: var(--red);
-    transform: translateY(-3px);
+  .stub:hover { background: var(--paper-dim); }
+
+  .stub::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
   }
+
+  .stub:hover::after { transform: scaleX(1); }
 
   .stub .platform {
-    font-family: "Space Mono", monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .stub .handle {
     font-family: "Anton", sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
 
   .stub .status {
@@ -479,23 +551,33 @@
 
   footer {
     border-top: 1px solid var(--line);
-    padding: 30px 0 40px;
+    padding: 34px 0 44px;
   }
 
   footer .wrap {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 16px;
     justify-content: space-between;
     align-items: baseline;
   }
 
   footer p {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     line-height: 1.6;
     color: var(--ink-soft);
-    max-width: 62ch;
+    max-width: 60ch;
+  }
+
+  footer .tag {
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
   }
 
   .reveal {
@@ -504,69 +586,73 @@
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
 
-  .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
+  .reveal.in { opacity: 1; transform: none; }
 
   @media (max-width: 860px) {
-    .story { grid-template-columns: 1fr; gap: 32px; }
+    .story { grid-template-columns: 1fr; gap: 36px; }
     .story .kicker { position: static; }
     .ticket { grid-template-columns: 1fr; }
-    .ticket .stub-divider, .ticket::before, .ticket::after { display: none; }
-    .ticket-side { border-top: 1.5px dashed var(--line); }
+    .ticket-side { border-left: none; border-top: 1px solid var(--line); }
     .stub-row { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 560px) {
     .wrap { padding: 0 18px; }
-    .ticket-main, .ticket-side { padding: 30px 24px; }
+    .ticket-main, .ticket-side { padding: 44px 26px; }
     .ticket-grid { grid-template-columns: 1fr; }
   }
 </style>
 
 <svg width="0" height="0" style="position:absolute">
-  <filter id="roughen">
-    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="6"/>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0"/>
   </filter>
 </svg>
 
 <header class="site">
   <div class="wrap">
     <div class="wordmark">CHILLI BEANS<span class="dot">.</span></div>
-    <div class="flight-tag">
-      <span>BR &rarr; PA</span>
-      <span class="sep">/</span>
-      <span>PRÓXIMAMENTE</span>
-    </div>
+    <div class="flight-tag">BRASIL &rarr; PANAMÁ</div>
   </div>
 </header>
 
 <section class="hero">
+  <div class="grain" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="stamp" aria-hidden="true">
-      <div class="ring"></div>
-      <div class="ring inner"></div>
-      <div class="core">
-        <span class="big">NUEVO<br>SELLO</span>
-        <span class="small">PANAMÁ · 2026</span>
-      </div>
+    <span class="arrival-tag"><span class="chip">Nuevo</span> Brasil &rarr; Panamá &middot; 2026</span>
+
+    <div class="glasses-hero" aria-hidden="true">
+      <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" style="stop-color:var(--onyx-red)"/>
+            <stop offset="100%" style="stop-color:var(--onyx-red-deep)"/>
+          </linearGradient>
+        </defs>
+        <path d="M20,45 L2,30" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M300,45 L318,30" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M136,58 Q160,42 184,58" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <rect x="20" y="25" width="112" height="86" rx="38" fill="url(#lensGrad)" stroke="#000" stroke-width="9"/>
+        <rect x="188" y="25" width="112" height="86" rx="38" fill="url(#lensGrad)" stroke="#000" stroke-width="9"/>
+        <ellipse cx="58" cy="47" rx="19" ry="9" fill="#fff" opacity="0.32" transform="rotate(-24 58 47)"/>
+        <ellipse cx="226" cy="47" rx="19" ry="9" fill="#fff" opacity="0.32" transform="rotate(-24 226 47)"/>
+      </svg>
     </div>
 
-    <h1 class="display">Chilli Beans<br>toca tierra en <em>Panamá</em></h1>
+    <h1 class="display">&iexcl;Por fin<br><span class="accent">en Panamá!</span></h1>
 
-    <p class="sub">La cadena de gafas de sol más grande de América Latina —fast fashion, óptica self-service y una nueva colección cada semana— llega al Istmo. Esta página es un primer boceto para revisar contenido y diseño antes de publicar.</p>
+    <p class="sub serif-italic">Chilli Beans — la marca de gafas de sol más grande de América Latina — finalmente toca tierra panameña.</p>
 
     <div class="cta-row">
-      <a class="btn primary" href="https://www.instagram.com/chillibeanspa" target="_blank" rel="noopener">Síguenos · @chillibeanspa</a>
+      <a class="btn primary" href="https://www.instagram.com/chillibeans.panama" target="_blank" rel="noopener">Síguenos · @chillibeans.panama</a>
       <a class="btn ghost" href="#detalles">Ver detalles de apertura</a>
     </div>
   </div>
 </section>
 
 <div class="marquee" role="presentation">
-  <div class="track" id="marqueeTrack">
+  <div class="track">
     <div class="seg">
       <span class="item">28 AÑOS DE MARCA</span>
       <span class="item">1.300+ TIENDAS EN 18 PAÍSES</span>
@@ -592,17 +678,16 @@
     <h2 class="display">Actitud,<br>sin filtro.</h2>
   </div>
   <div class="reveal">
-    <p class="lede">Chilli Beans nació a fines de los años 90 bajo el mando de Caito Maia y hoy es la mayor red especializada en gafas de sol de América Latina.</p>
+    <p class="lede">Nacida en Brasil a finales de los años 90 bajo el mando de Caito Maia, hoy es la marca de gafas de sol más grande de América Latina.</p>
     <p>Con el fast fashion como plataforma de negocio y lanzamientos semanales de nuevos modelos, la marca fue pionera en el concepto de óptica self-service: el cliente manipula y prueba los productos sin intermediarios. Opera en Brasil, Bolivia, Colombia, Perú, Chile, México, Portugal, Kuwait y Tailandia — y Panamá se suma a esa lista.</p>
     <p>Su historia de expansión llegó incluso a la Harvard Business School, donde Caito Maia presentó el caso de éxito de la marca ante estudiantes de todo el mundo.</p>
   </div>
 </section>
 
-<section class="ticket-section wrap" id="detalles">
-  <div class="ticket reveal">
-    <div class="stub-divider" aria-hidden="true"></div>
+<section class="ticket-section" id="detalles">
+  <div class="ticket">
     <div class="ticket-main">
-      <span class="eyebrow">Boarding pass · Apertura Panamá</span>
+      <span class="eyebrow">Detalles de apertura &middot; Panamá</span>
       <div class="ticket-grid">
         <div class="field">
           <span class="label">Ciudad</span>
@@ -623,21 +708,21 @@
       </div>
     </div>
     <div class="ticket-side">
-      <span class="stamp-mini">Confirmar con HQ</span>
+      <span class="hq-tag">Confirmar con HQ</span>
       <span class="eyebrow">Pasajero</span>
-      <span class="field-value display" style="font-family:'Anton',sans-serif; font-size:1.4rem;">Panamá, PA</span>
-      <p style="margin:0; font-size:0.85rem; color:var(--ink-soft); line-height:1.5;">Los campos marcados como &ldquo;por confirmar&rdquo; se completan cuando Chilli Beans HQ valide sede, fecha y oferta.</p>
+      <span class="field value" style="font-size:1.5rem;">Panamá, PA</span>
+      <p>Los campos marcados como &ldquo;por confirmar&rdquo; se completan cuando Chilli Beans HQ valide sede, fecha y oferta.</p>
     </div>
   </div>
 </section>
 
 <section class="social wrap">
-  <h2 class="display reveal">Síguele el hilo antes de que abra</h2>
+  <h2 class="display reveal">Síguenos antes de que abra.</h2>
   <div class="stub-row">
-    <a class="stub reveal" href="https://www.instagram.com/chillibeanspa" target="_blank" rel="noopener">
+    <a class="stub reveal" href="https://www.instagram.com/chillibeans.panama" target="_blank" rel="noopener">
       <span class="platform">Instagram</span>
-      <span class="handle">@chillibeanspa</span>
-      <span class="status">Cuenta oficial en creación</span>
+      <span class="handle">@chillibeans.panama</span>
+      <span class="status">Cuenta oficial</span>
     </a>
     <div class="stub reveal" aria-disabled="true">
       <span class="platform">Facebook</span>
@@ -655,7 +740,7 @@
 <footer>
   <div class="wrap">
     <p>Chilli Beans inició sus actividades a finales de los años 90 bajo el mando del empresario Caito Maia. Hoy es la mayor red especializada en gafas de sol de América Latina, con más de 1.300 puntos de venta en 18 países.</p>
-    <p class="mono" style="max-width:none;">BOCETO · CONTENIDO SUJETO A APROBACIÓN DE CHILLI BEANS HQ</p>
+    <span class="tag">Boceto &middot; sujeto a aprobación de Chilli Beans HQ</span>
   </div>
 </footer>
 
